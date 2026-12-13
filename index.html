@@ -94,6 +94,18 @@
       position: absolute;
       left: 0;
     }
+
+    .contact { margin-top: 16px; }
+    .contact a {
+      display: inline-block;
+      background: #ff4d82;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 999px;
+      margin: 6px;
+    }
   </style>
 </head>
 <body>
@@ -131,6 +143,12 @@
     </ul>
 
     <button id="raspuns" onclick="raspunde()">Și eu te iubesc 💗</button>
+
+    <div class="contact ascuns" id="contact">
+      <p><b>Acum spune-mi si mie... scrie-mi ca ma iubesti 🥺💬</b></p>
+      <a href="https://ig.me/m/user47281994718" target="_blank" rel="noopener">📸 Instagram</a>
+      <a href="https://discord.com/users/1319783612274704394" target="_blank" rel="noopener">🎮 Discord</a>
+    </div>
   </div>
 
   <script>
@@ -177,6 +195,9 @@
         setTimeout(inima, i * 50);
       }
       document.getElementById("raspuns").textContent = "Te iubesc! 💞";
+      const contact = document.getElementById("contact");
+      contact.classList.remove("ascuns");
+      contact.scrollIntoView({ behavior: "smooth" });
     }
 
     function zileDeLa(an, luna, zi) {
