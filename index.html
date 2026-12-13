@@ -24,6 +24,8 @@
       border-radius: 24px;
       max-width: 440px;
       width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
       position: relative;
       z-index: 2;
@@ -72,6 +74,26 @@
       font-size: 1.2rem;
       margin: 0;
     }
+
+    .contor { color: #d6336c; font-weight: bold; margin-bottom: 16px; }
+
+    .motive {
+      list-style: none;
+      text-align: left;
+      margin: 16px 0;
+    }
+    .motive li {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      padding-left: 26px;
+      position: relative;
+    }
+    .motive li::before {
+      content: "💗";
+      position: absolute;
+      left: 0;
+    }
   </style>
 </head>
 <body>
@@ -90,12 +112,24 @@
   <!-- Ecranul 2: scrisoarea -->
   <div class="card ascuns" id="scrisoare">
     <h1>Ioana 💖</h1>
+    <p class="contor" id="contor"></p>
     <p>Vreau sa-ti spun ceva simplu, dar adevarat: te iubesc.</p>
     <p>Te iubesc pentru felul in care razi, pentru cum faci ziua mai frumoasa
        si pentru ca langa tine totul pare mai usor.</p>
     <p>Multumesc ca esti in viata mea. Nu mi-as dori sa fie altcineva
        in locul tau, esti cea mai minunata draga mea, Ioana.</p>
     <p><b>Te iubesc foarte mult draga mea! 🥰</b></p>
+
+    <h2 style="color:#d6336c; margin-top:16px;">De ce te iubesc 💕</h2>
+    <ul class="motive">
+      <li>Pentru felul in care ma tratezi, e ceva foarte special pentru mine si ma faci sa ma simt extraordinar de bine.</li>
+      <li>Pentru cum razi si cum te comporti cand esti shy sau ametita.</li>
+      <li>Pentru cand imi scrii random ca ti-e dor de mine.</li>
+      <li>Pentru cand vad ca esti excited ca m-am trezit sau ceva de genul.</li>
+      <li>Mai am foarte multe motive pe care nu le pot spune in cuvinte.</li>
+      <li>Pur si simplu iubesc tot ce insemni tu.</li>
+    </ul>
+
     <button id="raspuns" onclick="raspunde()">Și eu te iubesc 💗</button>
   </div>
 
@@ -144,6 +178,23 @@
       }
       document.getElementById("raspuns").textContent = "Te iubesc! 💞";
     }
+
+    function zileDeLa(an, luna, zi) {
+      const start = new Date(an, luna - 1, zi);
+      const acum = new Date();
+      acum.setHours(0, 0, 0, 0);
+      return Math.floor((acum - start) / 86400000);
+    }
+
+    function textZile(n) {
+      if (n === 1) return "o zi";
+      if (n < 20) return n + " zile";
+      return n + " de zile";
+    }
+
+    const nrZile = zileDeLa(2026, 8, 15);
+    document.getElementById("contor").textContent =
+      "Au trecut " + textZile(nrZile) + " de la primul nostru apel 📞💞";
   </script>
 
 </body>
