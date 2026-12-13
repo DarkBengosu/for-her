@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pentru tine 💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffd1dc, #ff9ab8);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 40px 30px;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 { color: #d6336c; margin-bottom: 16px; }
+    p  { color: #555; line-height: 1.7; margin-bottom: 12px; }
+
+    button {
+      background: #ff4d82;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.1); }
+
+    .ascuns { display: none; }
+
+    .plic { font-size: 70px; margin-bottom: 10px; animation: bate 1.2s infinite; }
+    @keyframes bate {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.15); }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -50px;
+      animation: urca linear forwards;
+      z-index: 1;
+    }
+    @keyframes urca {
+      to { transform: translateY(-115vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ecranul 1: plicul -->
+  <div class="card" id="start">
+    <div class="plic">💌</div>
+    <h1>Am ceva pentru tine</h1>
+    <p>Apasa pe buton ca sa afli ce scrie inauntru.</p>
+    <button onclick="deschide()">Deschide</button>
+  </div>
+
+  <!-- Ecranul 2: scrisoarea -->
+  <div class="card ascuns" id="scrisoare">
+    <h1>Ioana 💖</h1>
+    <p>Vreau sa-ti spun ceva simplu, dar adevarat: te iubesc.</p>
+    <p>Te iubesc pentru felul in care razi, pentru cum faci ziua mai frumoasa
+       si pentru ca langa tine totul pare mai usor.</p>
+    <p>Multumesc ca esti in viata mea. Nu mi-as dori sa fie altcineva
+       in locul tau, esti cea mai minunata draga mea, Ioana.</p>
+    <p><b>Te iubesc foarte mult draga mea! 🥰</b></p>
+    <button id="raspuns" onclick="raspunde()">Și eu te iubesc 💗</button>
+  </div>
+
+  <script>
+    const emoji = ["💖", "💗", "💕", "💘", "❤️", "💞"];
+
+    function inima() {
+      const h = document.createElement("span");
+      h.className = "heart";
+      h.textContent = emoji[Math.floor(Math.random() * emoji.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 18 + Math.random() * 30 + "px";
+      h.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 8000);
+    }
+
+    function deschide() {
+      document.getElementById("start").classList.add("ascuns");
+      document.getElementById("scrisoare").classList.remove("ascuns");
+      setInterval(inima, 400);
+    }
+
+    function raspunde() {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(inima, i * 50);
+      }
+      document.getElementById("raspuns").textContent = "Te iubesc! 💞";
+    }
+  </script>
+
+</body>
+</html>
