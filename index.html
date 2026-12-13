@@ -93,3 +93,58 @@
     <p>Vreau sa-ti spun ceva simplu, dar adevarat: te iubesc.</p>
     <p>Te iubesc pentru felul in care razi, pentru cum faci ziua mai frumoasa
        si pentru ca langa tine totul pare mai usor.</p>
+    <p>Multumesc ca esti in viata mea. Nu mi-as dori sa fie altcineva
+       in locul tau, esti cea mai minunata draga mea, Ioana.</p>
+    <p><b>Te iubesc foarte mult draga mea! 🥰</b></p>
+    <button id="raspuns" onclick="raspunde()">Și eu te iubesc 💗</button>
+  </div>
+
+  <script>
+    const emoji = ["💖", "💗", "💕", "💘", "❤️", "💞"];
+    const muzica = document.getElementById("muzica");
+    const butonMuzica = document.getElementById("buton-muzica");
+
+    function inima() {
+      const h = document.createElement("span");
+      h.className = "heart";
+      h.textContent = emoji[Math.floor(Math.random() * emoji.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 18 + Math.random() * 30 + "px";
+      h.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 8000);
+    }
+
+    function deschide() {
+      document.getElementById("start").classList.add("ascuns");
+      document.getElementById("scrisoare").classList.remove("ascuns");
+      butonMuzica.classList.remove("ascuns");
+
+      muzica.volume = 0.5;
+      muzica.play().catch(() => {
+        butonMuzica.textContent = "🔇";
+      });
+
+      setInterval(inima, 400);
+    }
+
+    function comutaMuzica() {
+      if (muzica.paused) {
+        muzica.play();
+        butonMuzica.textContent = "🔊";
+      } else {
+        muzica.pause();
+        butonMuzica.textContent = "🔇";
+      }
+    }
+
+    function raspunde() {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(inima, i * 50);
+      }
+      document.getElementById("raspuns").textContent = "Te iubesc! 💞";
+    }
+  </script>
+
+</body>
+</html>
